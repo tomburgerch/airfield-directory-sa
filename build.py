@@ -40,6 +40,13 @@ def build():
             shutil.copy2(src, os.path.join(PUBLIC_DIR, favicon))
     print("  Copied favicons")
 
+    # The shared 404 page for Cédric's tool sites (Vercel serves public/404.html
+    # for any missing path). Same file in every tool repo; edit them together.
+    src = os.path.join(BASE_DIR, '404.html')
+    if os.path.exists(src):
+        shutil.copy2(src, os.path.join(PUBLIC_DIR, '404.html'))
+        print("  Copied 404.html")
+
     # Copy downloadable files
     download_links = []
 
